@@ -1,8 +1,8 @@
 import sharp from 'sharp';
+const logo = (await sharp('public/brand-lockup.png').png().toBuffer()).toString('base64');
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#132522"/>
-<g transform="translate(54 35)" fill="none"><path d="M8 8v16c0 9 7 16 16 16s16-7 16-16V8" stroke="#D5FF63" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="17" r="5" fill="#85C9DF"/></g>
-<text x="113" y="82" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#F5F6F2" font-weight="700" letter-spacing="-1">unified<tspan font-weight="400">live</tspan><tspan fill="#D5FF63">.</tspan></text>
+<image href="data:image/png;base64,${logo}" x="55" y="32" width="280" height="56" preserveAspectRatio="xMidYMid meet"/>
 <g fill="#F5F6F2" font-family="Arial, Helvetica, sans-serif" font-size="76" letter-spacing="-2">
 <text x="55" y="204">One Partner for the Entire</text><text x="55" y="286">AI-Powered Live Journey</text></g>
 <path d="M195 455H985" stroke="#85C9DF" stroke-width="10"/>

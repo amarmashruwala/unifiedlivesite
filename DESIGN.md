@@ -16,7 +16,7 @@ These five flat colors make the identity. A separate semantic error color suppor
 
 ## Logo
 
-The UnifiedLive symbol is an open U around a live point. Its sides read as people and places joining one connection; the open top leaves room for new participants and channels. The lime stroke and sky point use the established palette. The adjacent typographic name keeps **unified** bold and **live** regular for clear reading at navigation size. The same mark appears in the header, footer, favicon, social image, and the connection illustration. Source assets: `public/brand-mark.svg`, `public/logo.svg` for dark surfaces, and `public/logo-on-light.svg` for light surfaces. The header/footer component is `src/components/Logo.astro`.
+The supplied UnifiedLive logo pairs a lime connected U/L monogram with the white UnifiedLive wordmark on deep petrol. The exact supplied artwork appears in the header, footer, favicon, social image, and Organization logo metadata. Assets: `public/brand-lockup.png`, its light-surface counterpart `public/brand-lockup-light.png`, and the square-cropped `public/brand-icon.png`. `public/logo.svg`, `public/logo-on-light.svg`, `public/brand-mark.svg`, and `public/favicon.svg` wrap those supplied image assets. The shared header/footer component is `src/components/Logo.astro`.
 
 ## Typography and composition
 

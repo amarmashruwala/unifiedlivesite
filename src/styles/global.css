@@ -77,10 +77,8 @@ a:hover > .link-arrow { transform: translate(3px, -3px); }
 /* Navigation remains available on every human and AI route. */
 .site-header { height: 88px; position: sticky; top: 0; z-index: 30; background: var(--petrol); color: var(--paper); }
 .header-inner { width: calc(100% - var(--gutter) * 2); max-width: 1500px; height: 100%; margin: auto; display: flex; align-items: center; gap: 24px; }
-.wordmark { display: inline-flex; gap: 9px; align-items: center; white-space: nowrap; font-size: 27px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
-.wordmark-live { font-weight: 400; }
-.brand-period, .wordmark > svg { color: var(--lime); }
-.wordmark .brand-mark { width: 34px; height: 34px; flex: none; }
+.wordmark { display: inline-flex; align-items: center; width: 196px; flex: none; line-height: 0; }
+.brand-lockup { display: block; width: 100%; height: auto; }
 .desktop-nav { margin-left: auto; display: flex; gap: 18px; }
 .desktop-nav a { font-size: 14px; white-space: nowrap; }
 .desktop-nav a:hover, .desktop-nav a[aria-current] { text-decoration: underline; text-underline-offset: 7px; }
@@ -328,7 +326,6 @@ a:hover > .link-arrow { transform: translate(3px, -3px); }
 .footer-main h2 { font-size: 18px; font-weight: 700; letter-spacing: 0; margin-bottom: 24px; }
 .footer-main > div > a:not(.wordmark) { display: block; font-size: 16px; margin-top: 12px; }
 .footer-main a:hover { color: var(--lime); }
-.footer-brand .wordmark { gap: 9px; }
 .footer-brand p { margin-top: 24px; font-size: 18px; }
 .footer-locations { display: block; margin-top: 22px; font-size: 16px; }
 .footer-ai p { font-size: 16px; }
@@ -413,8 +410,7 @@ a:hover > .link-arrow { transform: translate(3px, -3px); }
   section[id], article[id] { scroll-margin-top: 140px; }
   .site-header { height: 118px; }
   .header-inner { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 55px 55px; gap: 0 10px; }
-  .wordmark { font-size: 26px; }
-  .wordmark > svg { width: 27px; height: 27px; }
+  .wordmark { width: 172px; }
   .mobile-nav { grid-column: 2; grid-row: 1; }
   .mobile-nav summary { font-size: 14px; }
   .mobile-nav nav { top: 118px; gap: 5px 20px; padding-block: 18px; }

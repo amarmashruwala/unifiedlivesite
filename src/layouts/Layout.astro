@@ -11,7 +11,7 @@ const route = routes.find(r => r.path === path);
 const { title = route?.title ?? 'UnifiedLive', description = route?.description ?? content.description, noindex = false } = Astro.props;
 const isAI = path === '/ai';
 const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
-const schema = { '@context': 'https://schema.org', '@type': 'Organization', name: content.name, description: content.description, slogan: content.tagline, ...(Astro.site ? { url: Astro.site.href, logo: new URL('/logo.svg', Astro.site).href } : {}), location: content.locations.map(l => ({ '@type': 'Place', name: `${l.city}, ${l.country}` })) };
+const schema = { '@context': 'https://schema.org', '@type': 'Organization', name: content.name, description: content.description, slogan: content.tagline, ...(Astro.site ? { url: Astro.site.href, logo: new URL('/brand-lockup.png', Astro.site).href } : {}), location: content.locations.map(l => ({ '@type': 'Place', name: `${l.city}, ${l.country}` })) };
 ---
 <!doctype html>
 <html lang="en">
