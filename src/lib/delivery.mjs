@@ -7,6 +7,9 @@ import {
 import postgres from "postgres";
 import nodemailer from "nodemailer";
 
+const enquiryRecipient = (env) =>
+  env.ENQUIRY_TO?.trim() || "support@unifiedlive.co";
+
 let client;
 export function database() {
   client ??= postgres(process.env.DATABASE_URL, {
@@ -33,7 +36,6 @@ export function channels(env = process.env) {
   if (
     list.includes("email") &&
     (!env.SMTP_URL?.startsWith("smtps://") ||
-      !env.ENQUIRY_TO ||
       !env.ENQUIRY_FROM)
   )
     return [];
@@ -135,7 +137,7 @@ export async function deliver(destination, data, ref, env) {
   try {
     const result = await mail.sendMail({
       from: env.ENQUIRY_FROM,
-      to: env.ENQUIRY_TO,
+      to: enquiryRecipient(env),
       replyTo: data.email,
       subject: "UnifiedLive website enquiry",
       text: Object.entries(data)
