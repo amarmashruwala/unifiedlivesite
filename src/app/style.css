@@ -505,6 +505,14 @@ footer {
   display: block;
   margin-bottom: 10px;
 }
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+main a[href^="mailto:"] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .foot .logo {
   display: flex;
 }

@@ -66,8 +66,9 @@ function Contact() {
   return (
     <Section tag="Project enquiry" title="What are you planning?">
       <p>
-        Tell us where you are in the process and what would make the project a
-        success. Please leave out credentials and sensitive information.
+        Email us at <a href={"mailto:" + company.email}>{company.email}</a>{" "}
+        with your project goals and timeline. Please leave out credentials and
+        sensitive information.
       </p>
       {company.region && <p>Service region · {company.region}</p>}
       {company.location && <p>{company.location}</p>}
