@@ -7,9 +7,9 @@ export const families = [
   "Intelligence & operations",
 ];
 export const phases = [
-  "Assess|Walk the site, interview users and record the faults that interrupt their work.",
+  "Assess|Review site plans, interview users and arrange local checks where needed.",
   "Design|Translate use cases into drawings, commercial options and measurable acceptance tests.",
-  "Deploy|Stage equipment, prepare the network and install in agreed change windows.",
+  "Deploy|Configure systems remotely and coordinate on-site installation with local technology partners.",
   "Integrate|Connect platforms and test data exchange, including what happens during an outage.",
   "Manage|Agree on incident ownership, escalation routes and a maintenance schedule.",
   "Optimise|Review recurring faults and usage with your team to prioritise the next changes.",
@@ -65,9 +65,9 @@ export const services = parse(
   "services",
   `
 consulting-advisory|Consulting & advisory|team|Make investment decisions with an independent view of requirements, costs and risks.|Discovery and audits, Strategy and roadmaps, Architecture and detailed design, Standards and vendor comparisons, TCO and business cases, Tender and procurement advice, Project assurance, Migration planning, AI and operational advisory, Retained consulting|Bring a floor plan, recurring fault or supplier proposal. We turn the issues into requirements and compare options against agreed outcomes.|Take away technical specifications, drawings, a bill of materials and phased budget that you can use with your chosen supplier.|integrated-workplace it-network-cloud ai-automation
-systems-integration|Systems integration|office|Take a design through procurement, installation and commissioning with one delivery team.|Site surveys and engineering, Equipment supply, Project management, Staging and installation, Networks and cloud, AV programming, Communications and broadcast, Migration and interoperability, Testing and acceptance, Training and handover, Refresh and decommissioning|We validate dependencies on site, bench-test systems and agree a cutover window. Your users take part in acceptance testing before handover.|As-built drawings, configuration records, warranty schedule, commissioning results and operator training.|meeting-rooms it-network-cloud enterprise-broadcast
+systems-integration|Systems integration|office|We manage procurement and commissioning remotely and coordinate installation with local technology partners.|Site surveys and engineering, Equipment supply, Project management, Staging and installation, Networks and cloud, AV programming, Communications and broadcast, Migration and interoperability, Testing and acceptance, Training and handover, Refresh and decommissioning|Our local partners check site readiness while we review configurations and agree a cutover window. Your users take part in acceptance testing before handover.|As-built drawings, configuration records, warranty schedule, commissioning results and operator training.|meeting-rooms it-network-cloud enterprise-broadcast
 software-platforms-integration|Software platforms & integration|rack|Connect the tools your organisation already uses and deploy commercial or self-hosted software where gaps remain.|Evaluation and deployment, Hosting and customisation, API integration, Monitoring and dashboards, Workflow automation, Infrastructure automation, AI applications, Identity and ITSM, Migration, Custom connectors, Upgrades and handover|We confirm licence rights, access scopes and rate limits. A small pilot tests failure handling before a connector runs against production data.|Versioned settings, interface documentation, tested workflows and a recovery guide for your administrators.|software-platforms ai-automation unified-management
-managed-services-operations|Managed services & operations|ops|Agree who watches each service, who resolves incidents and when your team receives updates.|Onboarding and monitoring, Service desk, Incident and problem management, Change and configuration, Assets and licences, Preventative and predictive maintenance, Firmware and backups, On-site and event support, Lifecycle planning, Governance and continual improvement|We establish a baseline of equipment health and existing faults. Reviews focus on incidents that keep returning and changes that could prevent them.|A service register, escalation paths, incident reporting and a prioritised maintenance plan. Hours and response targets are agreed by contract.|managed-services unified-management meeting-rooms`,
+managed-services-operations|Managed services & operations|ops|Agree who watches each service, who resolves incidents and when your team receives updates.|Onboarding and monitoring, Service desk, Incident and problem management, Change and configuration, Assets and licences, Preventative and predictive maintenance, Firmware and backups, On-site and event support, Lifecycle planning, Governance and continual improvement|We monitor systems and troubleshoot remotely. When a repair needs hands-on work, we coordinate with a local technology partner and verify the fix.|A service register, escalation paths, incident reporting and a prioritised maintenance plan. Hours and response targets are agreed by contract.|managed-services unified-management meeting-rooms`,
 );
 export const technologies = parse(
   "technologies",
@@ -165,7 +165,7 @@ export const other: Record<string, string> = {
   "our-approach": "Our approach",
   "open-source-solutions": "Open-source solutions",
   about: "About UnifiedLive",
-  contact: "Talk to an expert",
+  contact: "Contact UnifiedLive",
   privacy: "Privacy",
   terms: "Terms",
   resources: "Resources",

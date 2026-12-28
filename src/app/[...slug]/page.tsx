@@ -19,7 +19,6 @@ import {
   Entry,
   root,
 } from "../../data/site";
-import { fields, schema } from "../../data/form";
 import {
   Section,
   Dash,
@@ -32,7 +31,7 @@ import {
   Vendors,
 } from "../../components/tools";
 import { CTA, Cards, List, Divisions } from "../../components/common";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock3, MapPin } from "lucide-react";
 type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -47,6 +46,10 @@ function get(slug: string[]) {
 export async function generateMetadata({ params }: Props) {
   const { title, e, key } = get((await params).slug);
   const description =
+    (key === "contact" &&
+      "Email UnifiedLive or find our offices in Sydney, Australia and Mumbai, India.") ||
+    (key === "about" &&
+      "Learn how our Sydney and Mumbai offices support workplaces worldwide through remote engineering and local technology partners.") ||
     e?.intro ||
     title +
       " from UnifiedLive. Explore workplace technology options, engineering services and support.";
@@ -64,63 +67,48 @@ export async function generateMetadata({ params }: Props) {
 }
 function Contact() {
   return (
-    <Section tag="Project enquiry" title="What are you planning?">
-      <p>
-        Email us at <a href={"mailto:" + company.email}>{company.email}</a>{" "}
-        with your project goals and timeline. Please leave out credentials and
-        sensitive information.
-      </p>
-      {company.region && <p>Service region · {company.region}</p>}
-      {company.location && <p>{company.location}</p>}
-      <form id="enquiry" method="post" action="/api/enquiry" className="fields">
-        {Object.keys(schema.shape)
-          .slice(0, 11)
-          .map((n, i) => (
-            <label key={n}>
-              {fields[i]}
-              {i === 10 ? (
-                <textarea
-                  required
-                  name={n}
-                  minLength={10}
-                  maxLength={4000}
-                  rows={6}
-                />
-              ) : i === 6 || i === 7 ? (
-                <select required name={n} defaultValue="">
-                  <option value="" disabled>
-                    Select
-                  </option>
-                  {(i === 6 ? solutions : services).map((s) => (
-                    <option key={s.path}>{s.title}</option>
-                  ))}
-                  <option>Help me decide</option>
-                </select>
-              ) : (
-                <input
-                  name={n}
-                  type={i === 3 ? "email" : i === 4 ? "tel" : "text"}
-                  required={![4, 8, 9].includes(i)}
-                  maxLength={i === 4 ? 50 : i === 8 ? 60 : i === 9 ? 100 : 160}
-                />
-              )}
-            </label>
-          ))}
-        <label aria-hidden="true" className="trap">
-          Leave blank
-          <input tabIndex={-1} autoComplete="off" name="website" />
-        </label>
-        <label>
-          <input type="checkbox" required name="privacy" /> I have read the{" "}
-          <a href="/privacy">privacy notice</a> and agree to be contacted about
-          this enquiry.
-        </label>
-        <button type="submit" disabled className="btn">
-          Send enquiry <ArrowRight />
-        </button>
-        <p role="status">Checking enquiry delivery…</p>
-      </form>
-    </Section>
+    <section className="wrap offices" aria-labelledby="office-heading">
+      <h2 className="tag" id="office-heading">
+        Our offices
+      </h2>
+      <div className="officeGrid">
+        {company.offices.map((office) => {
+          const locality = [office.locality, office.state, office.postcode]
+            .filter(Boolean)
+            .join(" ");
+          const address = [...office.street, locality, office.country];
+          return (
+            <article key={office.city}>
+              <div className="officeHeading">
+                <h3>{office.city}</h3>
+                <span className="officeClock" hidden>
+                  <Clock3 size={16} aria-hidden="true" />
+                  <span data-zone={office.zone} />
+                </span>
+              </div>
+              <address>
+                {address.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </address>
+              <a
+                className="link"
+                href={
+                  "https://www.google.com/maps/search/?api=1&query=" +
+                  encodeURIComponent(address.join(", "))
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={"View on map – " + office.city + " office"}
+              >
+                <MapPin size={18} aria-hidden="true" /> View on map{" "}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 const journeys = [
@@ -248,7 +236,9 @@ function Detail({ e, i }: { e: Entry; i: number }) {
               <a
                 className="btn"
                 href={
-                  "/contact?interest=" +
+                  "mailto:" +
+                  company.email +
+                  "?subject=" +
                   encodeURIComponent(bySolution[e.links[0]].title)
                 }
               >
@@ -368,7 +358,12 @@ function Detail({ e, i }: { e: Entry; i: number }) {
         {i === 0 && (
           <a
             className="btn"
-            href={"/contact?interest=" + encodeURIComponent(e.title)}
+            href={
+              "mailto:" +
+              company.email +
+              "?subject=" +
+              encodeURIComponent(e.title)
+            }
           >
             Discuss this solution <ArrowRight />
           </a>
@@ -473,6 +468,18 @@ export default async function Page({ params }: Props) {
           </div>
           <h1>{title}</h1>
           {e && <p>{e.intro}</p>}
+          {key === "contact" && (
+            <>
+              <p>
+                Tell us where you’re based and what you need. We provide remote
+                engineering and support worldwide, with local technology
+                partners for installation, testing and repairs.
+              </p>
+              <a className="directEmail" href={"mailto:" + company.email}>
+                {company.email} <ArrowUpRight aria-hidden="true" />
+              </a>
+            </>
+          )}
         </div>
       </div>
       {e ? (
@@ -563,10 +570,11 @@ export default async function Page({ params }: Props) {
             >
               <div className="columns">
                 <p>
-                  UnifiedLive brings consultants, integrators and operations
-                  engineers together around the way people work. Our aim is a
-                  workplace where a change in one system doesn’t disrupt the
-                  rest.
+                  With offices in Sydney, Australia and Mumbai, India, we work
+                  with organisations wherever their teams are based. We design,
+                  configure and support workplace systems remotely, and
+                  coordinate local technology partners for site surveys,
+                  installation and repairs.
                 </p>
                 <p>
                   We compare commercial and open-source options against your
@@ -609,7 +617,7 @@ export default async function Page({ params }: Props) {
           <p>
             {key === "terms"
               ? "This site describes possible project scopes. Product examples do not imply endorsement. Pricing, support coverage, licences and acceptance criteria are agreed in writing for each engagement. Calculations are estimates based on your inputs."
-              : "The finder and calculator run in your browser. Choosing to discuss a recommendation carries your selections to the enquiry form. When you submit a live enquiry we use your contact information and project details to respond. The site temporarily stores an encrypted copy for each selected delivery channel and removes it after acceptance or expiry. Email and workflow systems may retain their own records. Please avoid sensitive details. No advertising trackers are included. Use the contact page to request access or correction."}
+              : "The solution finder and calculator run in your browser. The finder can open an email draft with your selections. You choose whether to send it. We use the details you email us to respond to your enquiry. Please avoid sending sensitive information. Our office map links open Google Maps. We do not use advertising trackers. Email us to request access to your information or a correction."}
           </p>
         </Section>
       )}

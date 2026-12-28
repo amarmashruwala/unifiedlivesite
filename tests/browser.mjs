@@ -127,29 +127,31 @@ try {
       .getAttribute("data-solution"),
     "meeting-rooms",
   );
-  await page.locator("#matches .btn").click();
-  await page.waitForFunction(() =>
-    document.querySelector("textarea")?.value.includes("Managed services"),
+  const draft = new URL(
+    await page.locator("#matches .btn").getAttribute("href"),
   );
-  await page.locator("#enquiry button").click();
+  assert.equal(draft.protocol, "mailto:");
+  assert.match(draft.searchParams.get("body"), /Managed services/);
+  await visit("/contact");
+  assert.equal(await page.locator("form").count(), 0);
   assert.equal(
-    await page.locator("input[name=first]").getAttribute("aria-invalid"),
-    "true",
+    await page.locator(".directEmail").getAttribute("href"),
+    "mailto:" + draft.pathname,
   );
-  for (const [name, value] of Object.entries({
-    first: "Alex",
-    last: "Sample",
-    email: "alex@example.invalid",
-    company: "Test Org",
-    country: "Australia",
-  }))
-    await page.fill("[name=" + name + "]", value);
-  await page.check("[name=privacy]");
-  await page.locator("#enquiry button").click();
-  assert.match(
-    await page.locator("#enquiry [role=status]").textContent(),
-    /No details were sent/,
-  );
+  assert.equal(await page.locator(".officeClock:visible").count(), 2);
+  const addresses = [
+    "1 Reid Avenue, Westmead NSW 2145, Australia",
+    "4th Floor Shreyas Building, Madame Cama Road, Mumbai 400020, India",
+  ];
+  for (const [index, address] of addresses.entries()) {
+    const office = page.locator(".officeGrid article").nth(index);
+    assert.equal(
+      (await office.locator("address span").allTextContents()).join(", "),
+      address,
+    );
+    const map = new URL(await office.locator("a").getAttribute("href"));
+    assert.equal(map.searchParams.get("query"), address);
+  }
   await visit("/technology-ecosystem");
   const filters = page.locator("#filters select");
   await filters.nth(1).selectOption("Open-source");

@@ -17,7 +17,7 @@ export const metadata = {
     template: "%s | UnifiedLive",
   },
   description:
-    "Plan, install and manage workplace AV, communications, IT, cloud, broadcast and automation with one engineering partner.",
+    "From Sydney and Mumbai, UnifiedLive designs, integrates and supports workplace technology worldwide, with local partners for on-site work.",
   icons: { icon: "/mark.svg" },
   twitter: { card: "summary_large_image", images: ["/social.jpg"] },
   openGraph: {
@@ -29,10 +29,7 @@ export const metadata = {
 function Logo() {
   return (
     <a href="/" className="logo">
-      <img width="46" height="39" src="/mark.svg" alt="" />
-      <span>
-        Unified<span>Live</span>
-      </span>
+      <img width="242" height="48" src="/logo-dark.svg" alt="UnifiedLive" />
     </a>
   );
 }
@@ -141,10 +138,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="foot">
               <div>
                 <Logo />
-                <p>
-                  Workplace technology, from the first design to everyday
-                  support.
-                </p>
+                <a className="officeLink" href="/contact">
+                  {company.offices.map(({ city, country }) => (
+                    <span key={city}>
+                      {city}, {country}
+                    </span>
+                  ))}
+                </a>
                 {company.email && (
                   <a href={"mailto:" + company.email}>{company.email}</a>
                 )}

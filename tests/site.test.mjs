@@ -13,6 +13,17 @@ test("56 offline pages and local assets", () => {
   for (const path of paths) {
     let h = fs.readFileSync("preview/" + path, "utf8");
     assert.doesNotMatch(h, /Unified Systems/i);
+    assert.doesNotMatch(h, /id="enquiry"|\/api\/enquiry|contact\.html\?interest/);
+    assert.match(h, /src="[^"]*logo-dark\.svg"/);
+    if (path === "contact.html") {
+      assert.doesNotMatch(h, /<form\b/);
+      assert.match(h, /href="mailto:[^"]+"/);
+      assert.match(h, /1 Reid Avenue/);
+      assert.match(h, /Westmead NSW 2145/);
+      assert.match(h, /4th Floor Shreyas Building/);
+      assert.match(h, /Madame Cama Road/);
+      assert.match(h, /Mumbai 400020/);
+    }
     assert.ok(
       h.includes("<title>") &&
         h.includes("<h1") &&

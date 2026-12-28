@@ -1,5 +1,7 @@
 # Deployment and enquiry operations
 
+The public site uses direct email links and does not display an enquiry form. The API and delivery worker are retained for private staging. Keep delivery disabled. The optional delivery procedures below apply only if automated enquiries are reintroduced.
+
 ## Application
 
 Deploy the source using the Next.js preset on Vercel or a Node container on AWS. Use npm ci --legacy-peer-deps followed by npm run build. For a container, start with npm start, route HTTPS to port 3000 and include public, .next, package files, configuration and installed runtime dependencies. Do not expose the filesystem as a static server. Keep private staging behind authentication. A static export cannot process enquiries.
@@ -18,7 +20,7 @@ Set SITE_URL to the final HTTPS origin without a trailing slash. Rebuild for dom
 
 ## Receipt and recovery
 
-The endpoint validates the request, then writes encrypted copies for all selected destinations in one database statement. A 202 response confirms storage for delivery. An identical repeat is rejected while its keyed reference remains. A database error leaves the form intact. No message is delivered by the offline preview.
+The endpoint validates the request, then writes encrypted copies for all selected destinations in one database statement. A 202 response confirms storage for delivery. An identical repeat is rejected while its keyed reference remains. A database error prevents acceptance. No message is delivered by the offline preview.
 
 A worker erases each encrypted payload on acknowledgement. Temporary failures are retried after 1, 5, 15, 60 and 180 minutes, subject to the scheduler and retention limit. Uncertain SMTP acknowledgements, an interrupted dispatch, permanent errors and exhausted attempts require staff review. The worker flags records within 30 minutes of expiry. Each run removes expired payloads and clears completed reference records once at least 24 hours old. If scheduling stops, cleanup also stops. Monitor scheduler health independently and apply the agreed backup retention policy.
 

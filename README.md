@@ -10,7 +10,7 @@ A 56-page workplace technology website in Australian English. The Next.js App Ro
 
 ## Review the site
 
-After installing dependencies, run `npm run build` and `npm run preview` to generate **UnifiedLive_Preview.html**. Open it in a browser. Navigation, the architecture diagram, the solution finder and comparisons run locally. The enquiry form is disabled in the file. For validation and server behaviour, run the application.
+After installing dependencies, run `npm run build` and `npm run preview` to generate **UnifiedLive_Preview.html**. Open it in a browser. Navigation, the architecture diagram, the solution finder and comparisons run locally. The contact page lists both offices and opens the visitor’s email app. The solution finder can prefill an email draft.
 
 ## Set up locally
 
@@ -19,7 +19,7 @@ Use Node 22.19+ or a newer compatible LTS version and npm. This project was test
     npm ci --legacy-peer-deps
     npm run dev
 
-Open http://localhost:3000. No credentials, database or paid services are needed to review the site. Leave ENQUIRY_LIVE off. Check enquiry validates the form locally without transmitting its contents. Development and unconfigured builds disable outbound delivery. The URL and verified business information are configured at build time through .env.local or hosting environment variables. Copy .env.example when needed. Keep .env.local private.
+Open http://localhost:3000. No credentials, database or paid services are needed to review the site. Leave ENQUIRY_LIVE off. The public site has no enquiry form. Leave the unused delivery endpoint disabled. Development and unconfigured builds disable outbound delivery. The URL and verified business information are configured at build time through .env.local or hosting environment variables. Copy .env.example when needed. Keep .env.local private.
 
 ## Build and test
 

@@ -160,126 +160,41 @@
       });
       const primary = results.find((r) => r.dataset.solution === goal);
       $("#matches h3").after(primary);
-      const params = new URLSearchParams();
-      params.set("interest", primary.querySelector("a").textContent.trim());
-      params.set(
-        "Business challenge",
-        find.elements.challenge.selectedOptions[0].textContent,
-      );
-      for (const key of [
-        "Environment",
-        "Technology",
-        "Service",
-        "Locations",
-        "Deployment",
-      ])
-        params.set(key, data.getAll(key).join(", ") || "To discuss");
-      $("#matches .btn").href =
-        (location.protocol === "file:" ? "contact.html?" : "/contact?") +
-        params;
+      const link = $("#matches .btn");
+      const subject = primary.querySelector("a").textContent.trim();
+      const details = [
+        "Business challenge: " +
+          find.elements.challenge.selectedOptions[0].textContent,
+        ...[
+          "Environment",
+          "Technology",
+          "Service",
+          "Locations",
+          "Deployment",
+        ].map(
+          (key) => key + ": " + (data.getAll(key).join(", ") || "To discuss"),
+        ),
+      ];
+      link.href =
+        link.href.split("?")[0] +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(details.join("\r\n"));
       $("#matches").hidden = false;
       $("#matches").focus();
     };
   }
-  const form = $("#enquiry");
-  if (form) {
-    const q = new URLSearchParams(location.search);
-    if (q.get("interest")) form.elements.interest.value = q.get("interest");
-    if (q.has("Business challenge")) {
-      form.elements.project.value = (q.get("Service") || "").split(", ")[0];
-      if (!form.elements.project.value)
-        form.elements.project.value = "Help me decide";
-      form.elements.locations.value = q.get("Locations");
-      form.elements.message.value = [
-        "Business challenge",
-        "Environment",
-        "Technology",
-        "Service",
-        "Deployment",
-      ]
-        .map((k) => k + " — " + q.get(k))
-        .join("\n");
-    }
-    const btn = form.querySelector("button"),
-      msg = form.querySelector("[role=status]");
-    if (location.protocol === "file:")
-      msg.textContent = "Offline preview. Delivery disabled.";
-    else
-      fetch("/api/enquiry", { cache: "no-store" })
-        .then((r) => r.json())
-        .then(({ enabled }) => {
-          btn.disabled = false;
-          btn.firstChild.textContent = enabled
-            ? "Send enquiry "
-            : "Check enquiry ";
-          msg.textContent = enabled
-            ? ""
-            : "Preview mode. You can check the form without sending your details.";
-          form.dataset.live = String(enabled);
-        })
-        .catch(
-          () =>
-            (msg.textContent = "Delivery unavailable. Please try again later."),
-        );
-    const controls = Array.from(form.elements).filter(
-      (x) => x.name && x.name !== "website",
-    );
-    const check = (field, message) => {
-      let error = document.getElementById(field.name + "Error");
-      if (!error) {
-        error = document.createElement("span");
-        error.className = "fieldError";
-        error.id = field.name + "Error";
-        field.closest("label").append(error);
-        field.setAttribute("aria-describedby", error.id);
-      }
-      error.textContent =
-        message ||
-        field.validationMessage ||
-        (field.required && !field.value.trim() ? "Please enter a value." : "");
-      field.setAttribute("aria-invalid", String(!!error.textContent));
-      return !error.textContent;
-    };
-    controls.forEach((el) => (el.oninput = () => check(el)));
-    form.noValidate = true;
-    form.onsubmit = async (e) => {
-      e.preventDefault();
-      if (btn.disabled) return;
-      const invalid = controls.filter((el) => !check(el));
-      if (invalid.length) {
-        invalid[0].focus();
-        msg.textContent = "Check the highlighted fields.";
-        return;
-      }
-      if (form.dataset.live !== "true") {
-        msg.textContent = "Form checked. Preview only. No details were sent.";
-        return;
-      }
-      btn.disabled = true;
-      msg.textContent = "Sending…";
-      try {
-        const response = await fetch("/api/enquiry", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
-        });
-        const reply = await response.json();
-        msg.textContent = reply.message;
-        if (reply.errors) {
-          const invalid = controls.filter(
-            (el) => !check(el, reply.errors[el.name]?.[0]),
-          );
-          invalid[0]?.focus();
-        }
-        if (response.ok) {
-          form.reset();
-          return;
-        }
-      } catch {
-        msg.textContent =
-          "Delivery could not be confirmed. Check your connection.";
-      }
-      btn.disabled = false;
-    };
+  for (const clock of all("[data-zone]")) {
+    const localTime = new Intl.DateTimeFormat("en-AU", {
+      timeZone: clock.dataset.zone,
+      weekday: "short",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+    const update = () => (clock.textContent = localTime.format(new Date()));
+    update();
+    clock.parentElement.hidden = false;
+    setInterval(update, 10000);
   }
 })();

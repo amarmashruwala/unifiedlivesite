@@ -73,10 +73,12 @@ try {
   for (const sel of await frame.locator("#finder select").all())
     await sel.selectOption({ index: 1 });
   await frame.locator("#finder button").first().click();
-  await frame.locator("#matches .btn").click();
-  await frame.locator("textarea").waitFor();
-  assert.match(await frame.locator("textarea").inputValue(), /Environment/);
-  assert.equal(await frame.locator("#enquiry button").isDisabled(), true);
+  const draft = await frame.locator("#matches .btn").getAttribute("href");
+  assert.match(draft, /^mailto:.*Environment/);
+  await frame.locator("footer .officeLink").click();
+  await frame.locator(".directEmail").waitFor();
+  assert.equal(await frame.locator("address").count(), 2);
+  assert.equal(await frame.locator("form").count(), 0);
   assert.deepEqual(errors, []);
   console.log("Navigation, workflow, FAQ and portable preview passed.");
 } finally {

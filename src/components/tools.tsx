@@ -1,3 +1,4 @@
+import { company } from "../data/company";
 import {
   technologies,
   solutions,
@@ -485,8 +486,8 @@ export function Finder() {
             <p />
           </article>
         ))}
-        <a href="/contact" className="btn">
-          Discuss these requirements <ArrowRight />
+        <a href={"mailto:" + company.email} className="btn">
+          Email these requirements <ArrowRight />
         </a>
       </div>
     </Section>

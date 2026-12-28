@@ -10,6 +10,7 @@ import {
   PanelsTopLeft,
   Activity,
 } from "lucide-react";
+import { company } from "../data/company";
 import { services } from "../data/site";
 import { solutions, root } from "../data/site";
 import {
@@ -73,7 +74,16 @@ export default function Home() {
             name: "UnifiedLive",
             url: root,
             logo: root + "/logo-light.svg",
-          }),
+            email: company.email,
+            address: company.offices.map((office) => ({
+              "@type": "PostalAddress",
+              streetAddress: office.street.join(", "),
+              addressLocality: office.locality,
+              addressRegion: office.state || undefined,
+              postalCode: office.postcode,
+              addressCountry: office.countryCode,
+            })),
+          }).replace(/</g, "\\u003c"),
         }}
       />
       <section className="hero" aria-label="Connected workplace">
@@ -88,9 +98,8 @@ export default function Home() {
               <span>Intelligent operations.</span>
             </h1>
             <p>
-              We design, integrate and support meeting rooms, networks, cloud
-              platforms and live media systems. One team stays with you from the
-              first design to daily operations.
+              From Sydney and Mumbai, we design, integrate and support meeting
+              rooms, networks, cloud platforms and live media systems worldwide.
             </p>
             <div className="row">
               <a className="btn" href="/solutions">
@@ -177,9 +186,9 @@ export default function Home() {
           <div className="tag">About UnifiedLive</div>
           <h2>Designed to connect. Engineered to perform.</h2>
           <p>
-            Whether you’re fitting out a boardroom or connecting offices across
-            continents, we bring the engineers who design your systems together
-            with the people who support them.
+            We handle design, engineering and day-to-day support remotely.
+            When you need someone on site, we work with local technology partners
+            to install equipment, test connections and resolve faults.
           </p>
           <a className="link" href="/our-approach">
             Our approach <ArrowUpRight />

@@ -15,7 +15,7 @@ Edit the records in src/data/site.ts. Each line represents one page. Its eight f
 
 Use the existing stable IDs when editing titles. If an ID changes, check related records, familyIds, guides, named links, the Finder and metadata. The families contain three solutions each. Their order also sets the order of the workflow examples in src/app/[...slug]/page.tsx. Keep the vendor category lists, technology records and explorer icons in matching order. Check the corresponding reference when changing the article order. Additional technical guidance and article sections live in src/data/guides.ts. Edit src/data/company.ts and .env.example for configurable public facts.
 
-The Finder converts a business challenge to a primary solution. It considers the environment, number of sites, checked disciplines, selected services and hosting preference for additional matches. The buyer can read each reason. Only preset selections travel in the contact link. Keep personal and free-text data out of URLs. The form collects those directly from the visitor.
+The Finder converts a business challenge to a primary solution. It considers the environment, number of sites, checked disciplines, selected services and hosting preference for additional matches. The buyer can read each reason. The finder adds preset selections to a draft in the visitor’s email app. There is no contact form. Edit the office addresses and time zones in `src/data/company.ts`.
 
 Use Australian English. Explain the customer problem and how to test the outcome. Verify the exact product edition, supported interfaces, licensing and hosting rights before making a specific deployment commitment. The ecosystem is illustrative. Never infer partnerships, guarantees or customer engagements. The management display uses synthetic data. No proprietary monitoring product is offered.
 
@@ -23,7 +23,7 @@ After editing, rebuild the site and preview. Run the tests in README.md and insp
 
 ## Design system
 
-The UnifiedLive mark interlocks a cyan U and a teal L with a signal point. The descriptor is “Workplace Technology & Managed Services”. Lead with “Connected technology. Intelligent operations.” and use “Designed to connect. Engineered to perform.” for the engineering team. Keep the capital U and L in UnifiedLive. Use the light logo file on light surfaces and the dark file on dark surfaces. The two logo files contain vector outlines. The icon uses the symbol alone. Review the artwork before release.
+The UnifiedLive mark combines a blue and mint U with a central signal bar and a diagonal break in the right stem. The descriptor is “Workplace Technology & Managed Services”. Lead with “Connected technology. Intelligent operations.” and use “Designed to connect. Engineered to perform.” for the engineering team. Keep the capital U and L in UnifiedLive. Use the light logo file on light surfaces and the dark file on dark surfaces. The two logo files contain vector outlines. The icon uses the symbol alone. Review the artwork before release.
 
 The hero shows a boardroom, operations centre, server room and desk area as a single floor. The labelled links and network path sit above a static image. Align the points in src/app/page.tsx if the image changes. The mobile layout puts the scene below the introduction and disables path movement. Reduced motion disables animation throughout.
 

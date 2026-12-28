@@ -28,7 +28,7 @@ function lettering(str, x, y, size, ink, blue = ink) {
 }
 const mark = readFileSync("public/mark.svg", "utf8").replace(
   "<svg ",
-  '<svg width="52" height="44" ',
+  '<svg width="48" height="48" ',
 );
 for (const mode of ["light", "dark"]) {
   const blue = mode === "light" ? "#007D78" : "#45E7CD";
@@ -37,7 +37,7 @@ for (const mode of ["light", "dark"]) {
     mark.replaceAll("#45E7CD", blue).replaceAll("#42BAFF",mode==="light"?"#045ED6":"#42BAFF") +
     lettering(
       "UnifiedLive",
-      60,
+      56,
       35,
       35,
       mode === "light" ? "#051728" : "white",
